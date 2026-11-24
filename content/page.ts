@@ -388,7 +388,8 @@ export const page = {
     ],
     /** Every "Request a callback" button lands on the form itself. */
     formId: 'callback',
-    crisis: "Please don't include sensitive medical details beyond your insurance card. If you are in crisis, call or text 988.",
+    /** Only the crisis line since Nov 23 2026 (Sergei): the form has no free-text field, so "don't include sensitive medical details" made no sense. */
+    crisis: 'If you are in crisis, call or text 988.',
     form: {
       name: 'Name',
       phone: 'Phone',
