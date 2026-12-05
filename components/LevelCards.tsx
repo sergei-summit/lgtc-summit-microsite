@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { page, type Level, type LevelCard } from '@/content/page';
-import { ArrowIcon, CallbackButton, SecondaryLink } from './Actions';
+import { ArrowIcon, CallButton, CallbackButton, SecondaryLink } from './Actions';
 import ExpectDialog from './ExpectDialog';
 import FillPhoto from './FillPhoto';
 
@@ -54,7 +54,7 @@ export default function LevelCards() {
             card={cards.cards[level.id]}
             groups={[{ rows: level.rows }]}
             expectLabel={cards.expectLabel}
-            popup={{ id: level.id, closeLabel: cards.closeLabel }}
+            popup={{ id: level.id, closeLabel: cards.closeLabel, cta: cards.popupLink }}
             alignTitles
           />
         ))}
@@ -87,7 +87,8 @@ type RowGroup = { name?: string; rows: Level['rows'] };
  * opens as a popup. Call now / Learn more sit once in a bar under the three
  * cards (Sergei, Nov 18 2026), not on each card. Detox & residential uses the popup too since Nov 23 2026
  * (Sergei: one pattern for every card); without `popup` it folds open in place. */
-type Popup = { id: string; closeLabel: string };
+/** `cta`: Call button + "Learn more" text link inside the popup (Mitch via Sergei, Dec 4 2026: dual call to action on the outpatient popups). */
+type Popup = { id: string; closeLabel: string; cta?: { label: string; href: string } };
 
 function Card({ card, groups, expectLabel, popup, alignTitles = false, oneLineTitle = false }: { card: LevelCard; groups: RowGroup[]; expectLabel: string; popup?: Popup; alignTitles?: boolean; oneLineTitle?: boolean }) {
   const rows = <Rows groups={groups} />;
@@ -112,7 +113,24 @@ function Card({ card, groups, expectLabel, popup, alignTitles = false, oneLineTi
       {popup ? (
         <>
           <div className="mt-auto border-t border-se-line pt-3">
-            <ExpectDialog id={popup.id} label={expectLabel} title={card.name} closeLabel={popup.closeLabel}>
+            <ExpectDialog
+              id={popup.id}
+              label={expectLabel}
+              title={card.name}
+              closeLabel={popup.closeLabel}
+              footer={
+                popup.cta && (
+                  <>
+                    <CallButton />
+                    <a href={popup.cta.href} className="inline-flex min-h-11 items-center gap-2 font-semibold text-se-green-700 underline underline-offset-4 hover:text-se-green-800">
+                      {popup.cta.label}
+                      <span className="sr-only">: {card.name}</span>
+                      <ArrowIcon />
+                    </a>
+                  </>
+                )
+              }
+            >
               {rows}
             </ExpectDialog>
           </div>

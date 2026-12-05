@@ -323,6 +323,8 @@ export const page = {
       expectLabel: 'What to expect',
       closeLabel: 'Close',
       learnMore: { label: 'Learn more', href: 'https://go.summitestate.com/outpatient' },
+      /** Text link beside the Call button inside each outpatient popup (Mitch via Sergei, Dec 4 2026). */
+      popupLink: { label: 'Learn more about our outpatient programs', href: 'https://go.summitestate.com/outpatient' },
       /** No tag chips on the three program cards (Sergei, Nov 17 2026: "delete abbreviations here"). */
       cards: {
         php: {

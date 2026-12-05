@@ -15,12 +15,15 @@ export default function ExpectDialog({
   title,
   closeLabel,
   children,
+  footer,
 }: {
   id: string;
   label: string;
   title: string;
   closeLabel: string;
   children: ReactNode;
+  /** Optional actions under the rows, such as Call + Learn more (Mitch via Sergei, Dec 4 2026). */
+  footer?: ReactNode;
 }) {
   const panelId = `se-expect-${id}`;
   const titleId = `${panelId}-title`;
@@ -64,6 +67,7 @@ export default function ExpectDialog({
             </button>
           </div>
           <div className="mt-5">{children}</div>
+          {footer && <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-se-line pt-5">{footer}</div>}
         </div>
       </dialog>
     </>
