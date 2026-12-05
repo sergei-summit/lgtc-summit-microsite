@@ -1,6 +1,6 @@
 // next-env.d.ts (generated) declares image modules; this keeps `tsc` happy
 // before the first build.
-declare module '*.webp' {
+declare module '*.avif' {
   const content: import('next/image').StaticImageData;
   export default content;
 }
