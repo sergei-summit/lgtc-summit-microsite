@@ -33,16 +33,16 @@ import type { StaticImageData } from 'next/image';
 import { settings } from './settings';
 import type { FeatureIconName } from '@/components/FeatureIcon';
 
-import heroPhoto from './images/hero-san-jose-common-room.webp';
-import heroPhotoSmall from './images/hero-san-jose-common-room-720.webp';
-import sanJosePhoto from './images/location-san-jose.webp';
-import paloAltoPhoto from './images/hero-palo-alto-estate.webp';
-import therapyPhoto from './images/therapy-office.webp';
-import paloAltoPhotoSmall from './images/hero-palo-alto-estate-720.webp';
-import paloAltoLocationPhoto from './images/location-palo-alto.webp';
-import paloAltoLocationPhotoSmall from './images/location-palo-alto-720.webp';
-import sanJoseLocationPhoto from './images/location-san-jose-iop.webp';
-import sanJoseLocationPhotoSmall from './images/location-san-jose-iop-720.webp';
+import heroPhoto from './images/hero-san-jose-common-room.avif';
+import heroPhotoSmall from './images/hero-san-jose-common-room-720.avif';
+import sanJosePhoto from './images/location-san-jose.avif';
+import paloAltoPhoto from './images/hero-palo-alto-estate.avif';
+import therapyPhoto from './images/therapy-office.avif';
+import paloAltoPhotoSmall from './images/hero-palo-alto-estate-720.avif';
+import paloAltoLocationPhoto from './images/location-palo-alto.avif';
+import paloAltoLocationPhotoSmall from './images/location-palo-alto-720.avif';
+import sanJoseLocationPhoto from './images/location-san-jose-iop.avif';
+import sanJoseLocationPhotoSmall from './images/location-san-jose-iop-720.avif';
 import jointCommissionBadge from './images/badge-joint-commission.png';
 import carfBadge from './images/badge-carf.png';
 import dhcsBadge from './images/badge-dhcs.png';
@@ -388,7 +388,8 @@ export const page = {
     ],
     /** Every "Request a callback" button lands on the form itself. */
     formId: 'callback',
-    crisis: "Please don't include sensitive medical details beyond your insurance card. If you are in crisis, call or text 988.",
+    /** Only the crisis line since Nov 23 2026 (Sergei): the form has no free-text field, so "don't include sensitive medical details" made no sense. */
+    crisis: 'If you are in crisis, call or text 988.',
     form: {
       name: 'Name',
       phone: 'Phone',

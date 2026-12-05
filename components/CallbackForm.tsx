@@ -126,7 +126,7 @@ export default function CallbackForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-3xl border border-se-line bg-se-paper p-5 shadow-se-card sm:p-8">
+    <form onSubmit={onSubmit} className="rounded-3xl border border-se-line bg-se-paper p-4 shadow-se-card min-[400px]:p-5 sm:p-8">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <Label htmlFor="cb-name">{copy.name}</Label>
@@ -147,14 +147,14 @@ export default function CallbackForm({
         </div>
       </div>
 
-      <fieldset className="mt-5 min-w-0 border-0 p-0">
+      <fieldset className="m-0 mt-5 min-w-0 border-0 p-0">
         <legend className={`${labelClass} p-0`}>
           {copy.helpForLegend}
           <span className="ml-0.5 text-red-700" aria-hidden="true">
             *
           </span>
         </legend>
-        <div className="mt-1 grid grid-cols-2 gap-3">
+        <div className="mt-1 grid grid-cols-2 gap-2 min-[400px]:gap-3">
           {(['Myself', 'Loved one'] as const).map((option) => {
             const active = helpFor === option;
             return (
@@ -260,7 +260,7 @@ export default function CallbackForm({
 /** The two icons from the outpatient page's form: one person, or two people. */
 function ChoiceIcon({ pair }: { pair: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className="h-5 w-5 shrink-0">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" className="h-4 w-4 shrink-0 min-[400px]:h-5 min-[400px]:w-5">
       {pair ? (
         <path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.2a6.5 6.5 0 0 1 3.5 5.8" />
       ) : (
