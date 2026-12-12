@@ -2,7 +2,7 @@
  * Thin-line icons for the hero feature list, copied from Summit-Landing-Pages
  * (Astro/src/components/ui.tsx, `Icon`) so the badges match /microsite.
  */
-export type FeatureIconName = 'brain' | 'layers' | 'home' | 'compass' | 'calendar' | 'shield' | 'briefcase' | 'heart' | 'award';
+export type FeatureIconName = 'brain' | 'layers' | 'home' | 'compass' | 'calendar' | 'shield' | 'briefcase' | 'heart' | 'award' | 'idcard' | 'user' | 'sliders' | 'users';
 
 export function FeatureIcon({ name, className = 'h-4 w-4' }: { name: FeatureIconName; className?: string }) {
   const common = {
@@ -70,6 +70,38 @@ export function FeatureIcon({ name, className = 'h-4 w-4' }: { name: FeatureIcon
       return (
         <svg {...common}>
           <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" />
+        </svg>
+      );
+    case 'idcard':
+      return (
+        <svg {...common}>
+          <rect x="2.5" y="5" width="19" height="14" rx="2" />
+          <circle cx="8.5" cy="11" r="2" />
+          <path d="M5.5 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M14 10h4.5M14 13.5h3" />
+        </svg>
+      );
+    case 'user':
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4.5 20.5c1-3.6 4-5.5 7.5-5.5s6.5 1.9 7.5 5.5" />
+        </svg>
+      );
+    case 'sliders':
+      return (
+        <svg {...common}>
+          <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
+          <circle cx="16" cy="6" r="2" />
+          <circle cx="10" cy="12" r="2" />
+          <circle cx="18" cy="18" r="2" />
+        </svg>
+      );
+    case 'users':
+      return (
+        <svg {...common}>
+          <circle cx="9" cy="8" r="3.5" />
+          <path d="M2.5 20c.8-3.3 3.4-5 6.5-5s5.7 1.7 6.5 5" />
+          <path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 15.4c1.8.7 3 2.2 3.5 4.6" />
         </svg>
       );
     case 'shield':

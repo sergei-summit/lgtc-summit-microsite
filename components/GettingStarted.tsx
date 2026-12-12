@@ -20,8 +20,11 @@ export default function GettingStarted() {
       <div className="mx-auto max-w-se-content px-4 py-0 sm:px-6 sm:py-10 md:py-14">
         <div
           data-verify-actions
-          className="-mx-4 grid items-start gap-10 bg-se-green-800 px-4 py-10 sm:mx-0 sm:rounded-3xl sm:p-10 lg:grid-cols-2 lg:gap-14"
+          className="relative isolate -mx-4 grid items-start gap-10 overflow-hidden bg-se-green-800 bg-gradient-to-br from-[#4F665E] via-se-green-800 to-se-green-900 px-5 py-12 sm:mx-0 sm:rounded-3xl sm:p-10 lg:grid-cols-2 lg:gap-14"
         >
+          {/* Gradient and two soft glows, as in the landing pages' call-to-action band (Mitch via Sergei, Dec 12 2026). */}
+          <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 -z-10 h-72 w-72 rounded-full bg-[#769887]/30 [filter:blur(40px)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-10 -z-10 h-72 w-72 rounded-full bg-se-sand/15 [filter:blur(40px)]" />
           <div>
             <h2 id="start-title" className="text-3xl font-semibold leading-tight text-white sm:text-4xl">
               {start.title}

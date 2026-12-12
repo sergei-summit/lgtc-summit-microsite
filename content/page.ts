@@ -47,6 +47,25 @@ import jointCommissionBadge from './images/badge-joint-commission.png';
 import carfBadge from './images/badge-carf.png';
 import dhcsBadge from './images/badge-dhcs.png';
 import legitScriptBadge from './images/badge-legitscript.png';
+import sjGroupRoom from './images/sj-group-room.avif';
+import sjGroupRoomSmall from './images/sj-group-room-720.avif';
+import sjCoffeeBar from './images/sj-coffee-bar.avif';
+import sjCoffeeBarSmall from './images/sj-coffee-bar-720.avif';
+import sjDiningRoom from './images/sj-dining-room.avif';
+import sjDiningRoomSmall from './images/sj-dining-room-720.avif';
+import sjBreakoutRoom from './images/sj-breakout-room.avif';
+import sjBreakoutRoomSmall from './images/sj-breakout-room-720.avif';
+import paLawn from './images/pa-lawn.avif';
+import paLawnSmall from './images/pa-lawn-720.avif';
+import paLivingRoom from './images/pa-living-room.avif';
+import paLivingRoomSmall from './images/pa-living-room-720.avif';
+import paPatio from './images/pa-patio.avif';
+import paPatioSmall from './images/pa-patio-720.avif';
+import paBalcony from './images/pa-balcony.avif';
+import paBalconySmall from './images/pa-balcony-720.avif';
+import paSauna from './images/pa-sauna.avif';
+import paSaunaSmall from './images/pa-sauna-720.avif';
+import newsweekBadge from './images/badge-newsweek.avif';
 import carrier0 from './images/carriers/uhc.svg';
 import carrier1 from './images/carriers/optum.svg';
 import carrier2 from './images/carriers/aetna.svg';
@@ -70,7 +89,8 @@ export type Card = { eyebrow?: string; title: string; points: string[] };
 /** A level card: tag chip, name, clock line and blurb; its "What to expect" rows are a Level's rows. */
 export type LevelCard = { tag?: string; name: string; meta: string; blurb: string };
 /** A "Where we are" card from go.summitestate.com/outpatient: icon, small label, name, one line and chips. */
-export type LocationCard = { title: string; photo: Photo; address: string; mapHref: string; link: { label: string; href: string } };
+/** `more`: further photos of the place, shown in a swipeable gallery after `photo` (Mitch via Sergei, Dec 12 2026). */
+export type LocationCard = { title: string; photo: Photo; more?: Photo[]; address: string; mapHref: string; link: { label: string; href: string } };
 
 export type Level = {
   id: string;
@@ -112,15 +132,23 @@ export const page = {
     features: [
       /** Sergei's six lines, in his order (Nov 18 2026). */
       /** `phone`: the three shown on phones, in that order (Sergei, Nov 23 2026); the rest show from sm up. */
-      { icon: 'compass', title: 'Day, evening & remote hybrid formats', phone: 1 },
+      { icon: 'calendar', title: 'Day, evening & remote hybrid formats', phone: 1 },
       /** phoneTitle: on phones the psychiatric-oversight bullet is hidden, so this line carries it there (Sergei, Nov 23 2026). */
-      { icon: 'heart', title: 'Individualized treatment programs', phone: 3, phoneTitle: 'Psychiatrically guided, individualized treatment programs' },
+      { icon: 'user', title: 'Individualized treatment programs', phone: 3, phoneTitle: 'Psychiatrically guided, individualized treatment programs' },
       { icon: 'shield', title: 'Psychiatric oversight, board-certified teams' },
-      { icon: 'layers', title: 'Intensity matched to your needs' },
-      { icon: 'calendar', title: 'Curated curriculum with family involvement' },
-      { icon: 'award', title: 'In-network with most major plans', phone: 2 },
+      { icon: 'sliders', title: 'Intensity matched to your needs' },
+      { icon: 'users', title: 'Curated curriculum with family involvement' },
+      { icon: 'idcard', title: 'In-network with most major plans', phone: 2 },
     ] as { icon: FeatureIconName; title: string; proof?: string; phone?: 1 | 2 | 3; phoneTitle?: string }[],
     callCard: { title: 'Confidential', note: 'Obligation-free insurance check' },
+    /** Google review on the photo in place of the call card (Mitch via Sergei, Dec 12 2026). Quote as Mitch gave it;
+     * OK to quote still to be confirmed by Sergei. */
+    review: {
+      quote: 'Summit Estate filled a missing part of my life that transformed my future.',
+      author: 'Chris',
+      rating: 5,
+      source: 'Google review',
+    },
     photo: {
       src: heroPhoto,
       small: heroPhotoSmall,
@@ -144,6 +172,8 @@ export const page = {
      * below are kept for future use; set this to true to link them again. */
     linkBadges: false,
     newTab: 'opens in a new tab',
+    /** Same file as go.summitestate.com/images/badges/newsweek-americas-best.webp (Mitch via Sergei, Dec 12 2026). */
+    newsweek: { src: newsweekBadge, alt: "Newsweek America's Best Addiction Treatment Centers 2025" },
     badges: [
       {
         kind: 'image',
@@ -329,24 +359,25 @@ export const page = {
       cards: {
         php: {
           name: 'Partial hospitalization program (PHP)',
-          meta: '5 Days / Wk \u2022 4-6 Hrs / Day',
+          meta: '5 days / wk \u2022 4\u20136 hrs / day',
           blurb: 'Also called day treatment or high-intensity outpatient. Structured treatment most weekdays, home every evening: the highest level of outpatient care.',
         },
         iop: {
           name: 'Intensive outpatient program (IOP)',
-          meta: '3-5 Days / Wk \u2022 3 Hrs / Day',
+          meta: '3\u20135 days / wk \u2022 3 hrs / day',
           blurb: 'Day, evening or hybrid options. Structured clinical care that fits around work, school and family.',
         },
         outpatient: {
           name: 'Outpatient therapy program (OP)',
-          meta: '1+ Days / Wk \u2022 1+ Hr / Day \u2022 ongoing',
+          meta: '1+ days / wk \u2022 1+ hr / day \u2022 ongoing',
           blurb: 'Individual therapy, curated groups and medication management for people who are stable and want to stay on track.',
         },
       } as Record<string, LevelCard>,
       combined: {
         /** Sergei, Nov 18 2026: no tag chip; his capitals kept. */
         name: 'Palo Alto \u00b7 Detox & Residential (DTX/RTC)',
-        meta: 'Detox typically 7\u201310 days\nResidential typically 3\u20134 weeks',
+        /** Two separate bands (Mitch via Sergei, Dec 12 2026): one line per program. */
+        meta: 'Detox \u00b7 typically 7\u201310 days\nResidential \u00b7 typically 3\u20134 weeks',
         blurb: 'Medically supervised Detoxification and Residential treatment on the private Palo Alto estate, for when recovery is not yet safe at home.',
       } satisfies LevelCard,
       /** Not shown since Nov 14 2026 (Sergei removed the card); kept for later use. */
@@ -457,6 +488,13 @@ export const page = {
         /** One line, same style for both (Sergei, Nov 18 2026). */
         title: 'San Jose \u00b7 Summit Outpatient Clinic',
         photo: { src: sanJoseLocationPhoto, small: sanJoseLocationPhotoSmall, alt: 'Lounge at the Summit Estate outpatient center in San Jose' },
+        /** From go.summitestate.com/outpatient (Summit-Landing-Pages public/images/outpatient). */
+        more: [
+          { src: sjGroupRoom, small: sjGroupRoomSmall, alt: 'Group room with leather recliners arranged in a circle' },
+          { src: sjBreakoutRoom, small: sjBreakoutRoomSmall, alt: 'Breakout room with a sofa, an armchair and a small dining table' },
+          { src: sjDiningRoom, small: sjDiningRoomSmall, alt: 'Dining room with a long table and colourful paintings' },
+          { src: sjCoffeeBar, small: sjCoffeeBarSmall, alt: 'Coffee bar with an espresso machine and a wine fridge' },
+        ],
         address: '7280 Blue Hill Dr, San Jose, CA 95129',
         mapHref: 'https://maps.google.com/?cid=7032103815367785378',
         link: { label: 'Learn more', href: 'https://go.summitestate.com/outpatient' },
@@ -464,6 +502,14 @@ export const page = {
       {
         title: 'Palo Alto \u00b7 Summit Detox & Residential',
         photo: { src: paloAltoLocationPhoto, small: paloAltoLocationPhotoSmall, alt: 'Entrance of the Summit Estate residential estate in Palo Alto' },
+        /** From go.summitestate.com/landing (Summit-Landing-Pages public/images/palo-alto). */
+        more: [
+          { src: paLawn, small: paLawnSmall, alt: 'Garden lawn with lounge chairs below the house' },
+          { src: paLivingRoom, small: paLivingRoomSmall, alt: 'Living room with orange sofas and a fireplace' },
+          { src: paPatio, small: paPatioSmall, alt: 'Patio with blue-cushioned chairs among trees' },
+          { src: paBalcony, small: paBalconySmall, alt: 'Covered balcony with armchairs and a view of the hills' },
+          { src: paSauna, small: paSaunaSmall, alt: 'Wood-panelled sauna' },
+        ],
         address: '4145 Old Adobe Rd, Palo Alto, CA 94306',
         mapHref: 'https://maps.google.com/?cid=12385558053705677330',
         link: { label: 'Learn more', href: 'https://go.summitestate.com/landing' },

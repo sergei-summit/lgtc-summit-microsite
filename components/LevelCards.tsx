@@ -107,7 +107,15 @@ function Card({ card, groups, expectLabel, popup, alignTitles = false, oneLineTi
       </div>
       <div className="flex flex-1 flex-col">
       {/* Hours line: shaded band instead of the clock icon, to set it apart from the name and blurb (Sergei, Nov 23 2026). */}
-      <p className="mt-3 whitespace-pre-line rounded-xl bg-se-green-100 px-2 py-2 text-sm font-medium tracking-[-0.01em] text-se-ink">{card.meta}</p>
+      {/* Program length in Fira Sans capitals with even figures (Mitch via Sergei, Dec 12 2026); one band per line, so
+          detox and residential get a band each. */}
+      <div className="mt-3 flex flex-wrap gap-2">
+        {card.meta.split('\n').map((line) => (
+          <p key={line} className="rounded-xl bg-se-green-100 px-3 py-2 font-se-display text-[1rem] font-medium uppercase leading-snug tracking-[0.05em] text-se-green-900 [font-variant-numeric:tabular-nums]">
+            {line}
+          </p>
+        ))}
+      </div>
       <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-se-ink-muted">{card.blurb}</p>
       <div className="mt-5 grow" aria-hidden="true" />
       {popup ? (
