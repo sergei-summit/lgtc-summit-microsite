@@ -104,7 +104,7 @@ LGTC decides indexing for its own URL. Set `settings.robots` (or
 
 | Setting | Value | Status |
 |---|---|---|
-| `phone` / `phoneHref` | `(408) 900-6665` / `tel:+14089006665` | Set: CTM tracking number for LGTC clients, repurposed from the closed Wellness Retreat to LGTC Microsite in Summit's CTM account 42117 (Dec 12 2026). Update both together |
+| `phone` / `phoneHref` | `(408) 300-9845` / `tel:+14083009845` | Set: LGTC Microsite CTM tracking number for LGTC clients (Dec 12 2026; replaces (408) 900-6665). Update both together |
 | `registrationUrl` | LGTC's EHR registration link (ehryourway.com) | Set. Used by "Register online, we call you back" |
 | `groupName` | `LGTC Psychiatric Group` | **TODO:** confirm. Used in the footer note's partnership line |
 | `fullSiteUrl` | `https://summitestate.com/` | **TODO:** confirm whether the page links out at all |
