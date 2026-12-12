@@ -12,11 +12,13 @@ const env = (key: string): string | undefined => {
 
 export const settings = {
   /**
-   * LGTC's intake phone number. `phoneHref` must be the same number in tel:
-   * form. Always LGTC's number on this page, never Summit's own line.
+   * Intake phone number for LGTC clients. `phoneHref` must be the same number
+   * in tel: form. (408) 900-6665 is the CTM tracking number repurposed from the
+   * closed Wellness Retreat to "LGTC Microsite" in Summit's CTM account 42117
+   * (Sergei, Dec 12 2026). Update both together.
    */
-  phone: '(408) 542-0434',
-  phoneHref: 'tel:+14085420434',
+  phone: '(408) 900-6665',
+  phoneHref: 'tel:+14089006665',
 
   /** LGTC's EHR registration link ("Register online, we call you back"). */
   registrationUrl:
