@@ -84,9 +84,9 @@ export default function Hero() {
             <FillPhoto photo={hero.photo} sizes="(min-width: 768px) 560px, calc(100vw - 2rem)" priority />
           </div>
           {/* A Google review in place of the "Confidential" call card (Mitch via Sergei, Dec 12 2026): over the photo from sm up, under it on phones. */}
-          {/* Review-widget layout (Sergei, Dec 13 2026), made compact (Dec 14 2026: it covered too much of the photo):
+          {/* Review-widget layout (Sergei, Dec 13 2026), made compact and moved to the photo top left (Dec 14 2026: it covered too much of the photo):
               initial, name and stars on one row with the Google G at the right, then the quote. Text stays 16px. */}
-          <figure className="mt-4 rounded-xl bg-se-paper px-3.5 py-3 shadow-se-card sm:absolute sm:bottom-4 sm:right-4 sm:mt-0 sm:w-[14.5rem]">
+          <figure className="mt-4 rounded-xl bg-se-paper px-3.5 py-3 shadow-se-card sm:absolute sm:left-4 sm:top-4 sm:mt-0 sm:w-[14.5rem]">
             <figcaption className="flex items-center gap-2">
               <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#7B5EA7] text-base font-semibold text-white">
                 {hero.review.author.charAt(0)}
