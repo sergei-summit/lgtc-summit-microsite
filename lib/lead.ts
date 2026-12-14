@@ -6,8 +6,8 @@
  * route is the only thing that talks to CallTrackingMetrics (FormReactor), so
  * the FormReactor key never reaches the browser. On lgtcgroup.com that route is
  * this repo's app/api/ctm-lead/route.ts; on Summit's staging copy it is
- * go.summitestate.com's own /api/ctm-lead. `source: 'lgtc'` tells Summit's
- * route to file the lead under the "LGTC Microsite" FormReactor.
+ * go.summitestate.com's own /api/ctm-lead, which files staging leads under
+ * go.summitestate.com's own FormReactor (it ignores `source: 'lgtc'`).
  */
 
 const ATTRIBUTION_KEY = 'summit_attribution';

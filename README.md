@@ -109,7 +109,7 @@ LGTC decides indexing for its own URL. Set `settings.robots` (or
 | `registrationUrl` | LGTC's EHR registration link (ehryourway.com) | Set. Used by "Register online, we call you back" |
 | `groupName` | `LGTC Psychiatric Group` | **TODO:** confirm. Used in the footer note's partnership line |
 | `fullSiteUrl` | `https://summitestate.com/` | **TODO:** confirm whether the page links out at all |
-| `showFullSiteLink` | `true` | **TODO:** set to `false` to drop the "Explore the full Summit Estate site" link, the page's one outbound link |
+| `showFullSiteLink` | `true` | **TODO:** set to `false` to drop the "Explore the full Summit Estate site" link |
 | `basePath` | `''` (from `NEXT_PUBLIC_BASE_PATH`) | **TODO:** final URL or base path. See "Base path" above |
 | `robots` | `index, follow` (from `NEXT_PUBLIC_ROBOTS`) | LGTC's call |
 | `metaTitle` | The page title | Set |
