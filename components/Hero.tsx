@@ -85,8 +85,8 @@ export default function Hero() {
           </div>
           {/* A Google review in place of the "Confidential" call card (Mitch via Sergei, Dec 12 2026): over the photo from sm up, under it on phones. */}
           {/* Review-widget layout (Sergei, Dec 13 2026), made compact and moved to the photo top left (Dec 14 2026: it covered too much of the photo):
-              initial, name and stars on one row with the Google G at the right, then the quote. Text 13px, an exception to the 16px page minimum (Sergei, Dec 14 2026). */}
-          <figure className="mt-4 rounded-xl bg-se-paper px-3 py-2.5 shadow-se-card sm:absolute sm:left-4 sm:top-4 sm:mt-0 sm:w-[12.25rem]">
+              initial, name and stars on one row with the Google G at the right, then the quote. Text 13px, an exception to the 16px page minimum; white at 70% with a light blur behind so the text stays legible (Sergei, Dec 14 2026). */}
+          <figure className="mt-4 rounded-xl bg-white/70 px-3 py-2.5 shadow-se-card [-webkit-backdrop-filter:blur(8px)] [backdrop-filter:blur(8px)] sm:absolute sm:left-4 sm:top-4 sm:mt-0 sm:w-[12.25rem]">
             <figcaption className="flex items-center gap-2">
               <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#7B5EA7] text-[0.8125rem] font-semibold text-white">
                 {hero.review.author.charAt(0)}
