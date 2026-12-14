@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import './summit-estate.css';
-import { montserrat } from '@/components/fonts';
+import { fira, montserrat } from '@/components/fonts';
 import { page } from '@/content/page';
 import { settings } from '@/content/settings';
 import SubBar from '@/components/SubBar';
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
  */
 export default function SummitEstatePage() {
   return (
-    <div className={`se-root ${montserrat.variable} bg-se-cream`}>
+    <div className={`se-root ${montserrat.variable} ${fira.variable} bg-se-cream`}>
       <a
         href="#programs"
         className="sr-only z-50 rounded-full bg-se-green-800 px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

@@ -54,6 +54,7 @@ const config: Config = {
       },
       fontFamily: {
         se: ['var(--font-se-montserrat)', 'system-ui', 'sans-serif'],
+        'se-display': ['var(--font-se-fira)', 'var(--font-se-montserrat)', 'system-ui', 'sans-serif'],
       },
       maxWidth: { 'se-content': '72rem' },
       boxShadow: {
