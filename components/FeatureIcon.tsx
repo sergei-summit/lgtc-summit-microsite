@@ -2,7 +2,7 @@
  * Thin-line icons for the hero feature list, copied from Summit-Landing-Pages
  * (Astro/src/components/ui.tsx, `Icon`) so the badges match /microsite.
  */
-export type FeatureIconName = 'brain' | 'layers' | 'home' | 'compass' | 'calendar' | 'shield' | 'briefcase' | 'heart' | 'award' | 'idcard' | 'user' | 'sliders' | 'users';
+export type FeatureIconName = 'brain' | 'layers' | 'home' | 'compass' | 'calendar' | 'shield' | 'briefcase' | 'heart' | 'award' | 'idcard' | 'user' | 'sliders' | 'users' | 'barchart';
 
 export function FeatureIcon({ name, className = 'h-4 w-4' }: { name: FeatureIconName; className?: string }) {
   const common = {
@@ -94,6 +94,15 @@ export function FeatureIcon({ name, className = 'h-4 w-4' }: { name: FeatureIcon
           <circle cx="16" cy="6" r="2" />
           <circle cx="10" cy="12" r="2" />
           <circle cx="18" cy="18" r="2" />
+        </svg>
+      );
+    case 'barchart':
+      return (
+        <svg {...common}>
+          <path d="M4 20.5h16" />
+          <rect x="5.5" y="13" width="3" height="5.5" rx="0.6" />
+          <rect x="10.5" y="9" width="3" height="9.5" rx="0.6" />
+          <rect x="15.5" y="4.5" width="3" height="14" rx="0.6" />
         </svg>
       );
     case 'users':

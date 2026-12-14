@@ -123,10 +123,12 @@ export const page = {
     /** Lead line removed from the H1 (Sergei, Nov 23 2026); empty hides it. */
     titleLead: '',
     /** Sergei, Nov 23 2026 (round 9), his capitals. */
-    title: 'Integrated Dual Diagnosis care',
+    /** Mitch's wording, approved by Sergei Dec 13 2026 (drops "Integrated"). */
+    title: 'Dual Diagnosis care,',
     titleAccent: 'built around your life',
     /** Shortened (Sergei, Nov 23 2026): the first bullet now carries the in-person / remote point. */
-    text: 'Address mental health and addiction treatment together with convenient outpatient programs at Summit Estate',
+    /** Mitch's wording, approved by Sergei Dec 13 2026. */
+    text: 'Address mental health and addiction treatment together with convenient outpatient programs both offered in-person or virtually.',
     /** The team line, then three badges in the style of go.summitestate.com/outpatient
      * (Sergei, Nov 14 2026). The earlier PHP/IOP/OP lines repeated the Levels of Care cards and are gone. */
     features: [
@@ -136,7 +138,7 @@ export const page = {
       /** phoneTitle: on phones the psychiatric-oversight bullet is hidden, so this line carries it there (Sergei, Nov 23 2026). */
       { icon: 'user', title: 'Individualized treatment programs', phone: 3, phoneTitle: 'Psychiatrically guided, individualized treatment programs' },
       { icon: 'shield', title: 'Psychiatric oversight, board-certified teams' },
-      { icon: 'sliders', title: 'Intensity matched to your needs' },
+      { icon: 'barchart', title: 'Intensity matched to your needs' },
       { icon: 'users', title: 'Curated curriculum with family involvement' },
       { icon: 'idcard', title: 'In-network with most major plans', phone: 2 },
     ] as { icon: FeatureIconName; title: string; proof?: string; phone?: 1 | 2 | 3; phoneTitle?: string }[],
@@ -313,13 +315,15 @@ export const page = {
      * line and blurb live here.
      */
     cards: {
-      outpatientTitle: 'San Jose \u00b7 Summit Outpatient Clinic',
+      /** Sergei, Dec 13 2026. */
+      outpatientTitle: 'Summit Estate Recovery Center Outpatient',
       /** The San Jose card from the live page (go.summitestate.com/lgtc-summit-microsite),
        * placed above the three cards (Sergei, Nov 5 2026): the lounge photo,
        * the heading above as its name, and the live page's description. */
       outpatientCard: {
         /** Sergei's text, Nov 18 2026 (no final period, as he wrote it). */
-        text: 'Outpatient programs designed around your clinical needs, with flexible scheduling.\nDay, evening, in-person and hybrid. Intensity and curriculum are matched to what you need',
+        /** Mitch's text (typos fixed), approved by Sergei Dec 13 2026. */
+        text: 'Choose from any variety of outpatient programs that fit your schedule: partial hospitalization, intensive outpatient, outpatient, family therapy, and multi-therapy groups. Receive psychiatry guided medication management and case management at any level.',
         photo: {
           src: sanJosePhoto,
           alt: 'The San Jose outpatient lounge: leather sofas and armchairs around a wooden coffee table',
@@ -405,6 +409,9 @@ export const page = {
      * number, so the separate "Call us at … or complete the short form" sentence is gone. `{phone}` is replaced
      * by the call link. */
     lead: 'We can help you assess if one of these programs is a good option for you.',
+    /** LGTC's wording beside their form (lgtcgroup.com/services/mental-health-and-substance-use-recovery-program), in place of
+     * the three steps (Sergei, Dec 13 2026). `{phone}` is replaced by the call link. */
+    contact: 'Call us at {phone} or complete the contact form for additional information.',
     steps: [
       {
         title: 'Request a callback',
@@ -486,7 +493,8 @@ export const page = {
     items: [
       {
         /** One line, same style for both (Sergei, Nov 18 2026). */
-        title: 'San Jose \u00b7 Summit Outpatient Clinic',
+        /** Mitch's name, approved by Sergei Dec 13 2026. */
+        title: 'Outpatient',
         photo: { src: sanJoseLocationPhoto, small: sanJoseLocationPhotoSmall, alt: 'Lounge at the Summit Estate outpatient center in San Jose' },
         /** From go.summitestate.com/outpatient (Summit-Landing-Pages public/images/outpatient). */
         more: [
@@ -500,7 +508,8 @@ export const page = {
         link: { label: 'Learn more', href: 'https://go.summitestate.com/outpatient' },
       },
       {
-        title: 'Palo Alto \u00b7 Summit Detox & Residential',
+        /** Mitch's name, approved by Sergei Dec 13 2026. */
+        title: 'Residential Detox',
         photo: { src: paloAltoLocationPhoto, small: paloAltoLocationPhotoSmall, alt: 'Entrance of the Summit Estate residential estate in Palo Alto' },
         /** From go.summitestate.com/landing (Summit-Landing-Pages public/images/palo-alto). */
         more: [

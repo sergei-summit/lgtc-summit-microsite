@@ -49,7 +49,8 @@ export default function TrustBadges() {
                 className="col-span-3 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-se-line bg-se-cream px-4 py-2"
               >
                 <GoogleIcon />
-                <span className="text-sm font-semibold text-se-ink">{badge.label}</span>
+                {/* Stars only, no words (Sergei, Dec 13 2026); the label stays for screen readers. */}
+                <span className="sr-only">{badge.label}</span>
                 <Stars rating={badge.rating} />
               </li>
             ),

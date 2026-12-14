@@ -31,39 +31,20 @@ export default function GettingStarted() {
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-white">{start.lead}</p>
 
-            <ol className="mt-8 space-y-6">
-              {start.steps.map((step, i) => {
-                const [before, after] = step.text.split('{phone}');
-                return (
-                  <li key={step.title} className="flex gap-4">
-                    <span
-                      aria-hidden="true"
-                      className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-se-sand font-semibold text-se-sand"
-                    >
-                      {i + 1}
-                    </span>
-                    <div>
-                      <h3 className="text-xl font-semibold text-white">
-                        <span className="sr-only">Step {i + 1}: </span>
-                        {step.title}
-                      </h3>
-                      <p className="mt-1 leading-relaxed text-white">
-                        {before}
-                        {after !== undefined && (
-                          <>
-                            <a href={settings.phoneHref} className="inline-flex items-center gap-1.5 whitespace-nowrap font-semibold text-se-sand">
-                              <PhoneIcon className="h-4 w-4 shrink-0" />
-                              {settings.phone}
-                            </a>
-                            {after}
-                          </>
-                        )}
-                      </p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
+            {/* LGTC's line beside their form in place of the three steps (Sergei, Dec 13 2026). */}
+            {(() => {
+              const [before, after] = start.contact.split('{phone}');
+              return (
+                <p className="mt-4 text-lg leading-relaxed text-white">
+                  {before}
+                  <a href={settings.phoneHref} className="inline-flex items-center gap-1.5 whitespace-nowrap font-semibold text-se-sand">
+                    <PhoneIcon className="h-4 w-4 shrink-0" />
+                    {settings.phone}
+                  </a>
+                  {after}
+                </p>
+              );
+            })()}
 
             <p className="mt-8 leading-relaxed text-se-sand">{start.crisis}</p>
           </div>

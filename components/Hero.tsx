@@ -84,15 +84,22 @@ export default function Hero() {
             <FillPhoto photo={hero.photo} sizes="(min-width: 768px) 560px, calc(100vw - 2rem)" priority />
           </div>
           {/* A Google review in place of the "Confidential" call card (Mitch via Sergei, Dec 12 2026): over the photo from sm up, under it on phones. */}
-          <figure className="mt-4 rounded-2xl bg-se-paper p-5 shadow-se-card sm:absolute sm:bottom-6 sm:right-6 sm:mt-0 sm:max-w-[21rem]">
-            <div className="flex items-center gap-2">
-              <GoogleIcon className="h-5 w-5" />
-              <Stars rating={hero.review.rating} id="se-review-star" />
-            </div>
-            <blockquote className="m-0 mt-2 text-base font-medium leading-snug text-se-ink">“{hero.review.quote}”</blockquote>
-            <figcaption className="mt-2 text-sm text-se-ink-muted">
-              {hero.review.author}, {hero.review.source}
+          {/* Review-widget layout (Sergei, Dec 13 2026): initial and name top left, Google G top right, stars, then the quote. */}
+          <figure className="mt-4 rounded-2xl bg-se-paper p-5 shadow-se-card sm:absolute sm:bottom-6 sm:right-6 sm:mt-0 sm:w-[21rem]">
+            <figcaption className="flex items-center gap-3">
+              <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#7B5EA7] text-lg font-semibold text-white">
+                {hero.review.author.charAt(0)}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold leading-tight text-se-ink">{hero.review.author}</span>
+                <span className="block text-sm leading-tight text-se-ink-muted">{hero.review.source}</span>
+              </span>
+              <GoogleIcon className="h-6 w-6 shrink-0" />
             </figcaption>
+            <div className="mt-3">
+              <Stars rating={hero.review.rating} id="se-review-star" className="h-5 w-5" />
+            </div>
+            <blockquote className="m-0 mt-2 text-base leading-snug text-se-ink">{hero.review.quote}</blockquote>
           </figure>
         </div>
 
