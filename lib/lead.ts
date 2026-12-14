@@ -4,9 +4,10 @@
  *
  * The browser posts the lead as JSON to settings.leadEndpoint; that server
  * route is the only thing that talks to CallTrackingMetrics (FormReactor), so
- * the FormReactor key never reaches the browser. On Summit's staging copy the
- * endpoint is go.summitestate.com's own /api/ctm-lead. For LGTC's own CTM
- * account, point leadEndpoint at LGTC's route (see README).
+ * the FormReactor key never reaches the browser. On lgtcgroup.com that route is
+ * this repo's app/api/ctm-lead/route.ts; on Summit's staging copy it is
+ * go.summitestate.com's own /api/ctm-lead. `source: 'lgtc'` tells Summit's
+ * route to file the lead under the "LGTC Microsite" FormReactor.
  */
 
 const ATTRIBUTION_KEY = 'summit_attribution';
@@ -80,15 +81,16 @@ function getVisitorSid(): string {
   }
 }
 
-/** Resolves with the outcome rather than throwing; the visitor is never shown a failure. */
+/** Resolves with the outcome rather than throwing; the form shows the visitor a call-us message when delivered is false. */
 export async function submitLead(endpoint: string, lead: Lead): Promise<LeadResult> {
   try {
     const res = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...lead, visitor_sid: getVisitorSid(), attribution: getAttribution() }),
+      body: JSON.stringify({ ...lead, source: 'lgtc', visitor_sid: getVisitorSid(), attribution: getAttribution() }),
       keepalive: true,
     });
+    if (!res.ok) return { delivered: false, reason: `http_${res.status}` };
     return (await res.json()) as LeadResult;
   } catch {
     return { delivered: false, reason: 'network' };

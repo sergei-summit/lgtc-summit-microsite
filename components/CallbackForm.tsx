@@ -10,7 +10,9 @@ import { ArrowIcon, CheckIcon } from './Actions';
  * insurance-card fields as required; "Loved one" reveals the same three as
  * optional, sent as separately labelled loved_ones_* fields. Fields are kept out
  * of the DOM until revealed, so nothing hidden is tabbable or submitted.
- * The visitor is confirmed at once; delivery to CTM is best-effort.
+ * The visitor sees the thank-you only once our CTM endpoint confirms the lead
+ * landed in CallTrackingMetrics. If it did not, they are asked to call instead,
+ * so a lead is never lost without anyone knowing.
  */
 export type CallbackFormCopy = {
   name: string;
@@ -31,6 +33,9 @@ export type CallbackFormCopy = {
   smallPrint: string;
   successTitle: string;
   successTextBefore: string;
+  sending: string;
+  failTitle: string;
+  failTextBefore: string;
   again: string;
 };
 
@@ -64,7 +69,7 @@ export default function CallbackForm({
   phone: string;
   phoneHref: string;
 }) {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
   const [helpFor, setHelpFor] = useState<HelpFor | null>(null);
   const needsInsurance = helpFor === 'Myself';
   const forLovedOne = helpFor === 'Loved one';
@@ -75,8 +80,9 @@ export default function CallbackForm({
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === 'sending') return;
     const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
-    setSent(true);
+    setStatus('sending');
     const opt = (v?: string) => (v?.trim() ? v.trim() : undefined);
     const lead: Lead = {
       name: data.name ?? '',
@@ -95,9 +101,32 @@ export default function CallbackForm({
     };
     const result = await submitLead(endpoint, lead);
     if (!result.delivered) console.error('[lead] not delivered to CTM:', result.reason);
+    setStatus(result.delivered ? 'sent' : 'failed');
   };
 
-  if (sent) {
+  if (status === 'failed') {
+    return (
+      <div role="alert" className="rounded-3xl border border-se-line bg-se-paper p-8 text-center shadow-se-card">
+        <h3 className="text-2xl font-semibold text-se-green-700">{copy.failTitle}</h3>
+        <p className="mt-2 leading-relaxed text-se-ink">
+          {copy.failTextBefore}{' '}
+          <a href={phoneHref} className="font-semibold text-se-green-700">
+            {phone}
+          </a>
+          .
+        </p>
+        <button
+          type="button"
+          onClick={() => setStatus('idle')}
+          className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full border-2 border-se-accent-600 bg-se-paper px-6 py-3 font-semibold text-se-green-700 transition-colors hover:bg-se-accent-100"
+        >
+          {copy.again}
+        </button>
+      </div>
+    );
+  }
+
+  if (status === 'sent') {
     return (
       <div role="status" className="rounded-3xl border border-se-line bg-se-paper p-8 text-center shadow-se-card">
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-se-accent-600 text-white">
@@ -114,7 +143,7 @@ export default function CallbackForm({
         <button
           type="button"
           onClick={() => {
-            setSent(false);
+            setStatus('idle');
             setHelpFor(null);
           }}
           className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full border-2 border-se-accent-600 bg-se-paper px-6 py-3 font-semibold text-se-green-700 transition-colors hover:bg-se-accent-100"
@@ -247,10 +276,11 @@ export default function CallbackForm({
 
       <button
         type="submit"
-        className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-se-accent-600 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-se-green-900"
+        disabled={status === 'sending'}
+        className="mt-6 disabled:cursor-wait disabled:opacity-80 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-se-accent-600 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-se-green-900"
       >
-        {needsInsurance ? copy.submitVerify : copy.submitCallback}
-        <ArrowIcon />
+        {status === 'sending' ? copy.sending : needsInsurance ? copy.submitVerify : copy.submitCallback}
+        {status !== 'sending' && <ArrowIcon />}
       </button>
       <p className="mt-4 text-center leading-relaxed text-se-ink-muted">{copy.smallPrint}</p>
     </form>
