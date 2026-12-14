@@ -4,9 +4,8 @@ A short Summit Estate Recovery Centers page, built for LGTC Group to host on its
 own site. It is a standalone Next.js app (App Router, TypeScript, Tailwind CSS)
 that exports to plain static files.
 
-The page collects no data: no form, no inputs, no API routes, no analytics or
-tracking scripts. The only client-side JavaScript is the sub-bar's scroll
-shadow and the phone call bar.
+Privacy, cookie and data policies are LGTC's: the page is hosted on
+lgtcgroup.com inside LGTC's own layout.
 
 ## Quick start
 
@@ -111,7 +110,7 @@ LGTC decides indexing for its own URL. Set `settings.robots` (or
 | `showFullSiteLink` | `true` | **TODO:** set to `false` to drop the "Explore the full Summit Estate site" link, the page's one outbound link |
 | `basePath` | `''` (from `NEXT_PUBLIC_BASE_PATH`) | **TODO:** final URL or base path. See "Base path" above |
 | `robots` | `index, follow` (from `NEXT_PUBLIC_ROBOTS`) | LGTC's call |
-| `metaTitle` | `Dual Diagnosis Treatment for Adults \| Summit Estate Recovery Centers` | Set |
+| `metaTitle` | The page title | Set |
 | `metaDescription` | One sentence on the full path and insurance | Set |
 
 ## Open items for LGTC's build
@@ -171,6 +170,16 @@ hand-over, on a separate Cloudflare Worker, `lgtc-summit-microsite-staging`.
 
 ## Callback form ("Getting started is easy")
 
-Since Nov 23 2026 the "Getting started is easy" section carries the callback form from go.summitestate.com/outpatient (components/CallbackForm.tsx, lib/lead.ts): name, phone, "yourself or a loved one", then insurance-card fields (required for "Myself", optional for "Loved one"). The browser posts JSON to `settings.leadEndpoint`; a server route relays it to CallTrackingMetrics FormReactor, so the FormReactor key never reaches the browser. Summit's staging copy uses go.summitestate.com's own `/api/ctm-lead` (Summit's FormReactor). LGTC is on CTM too, under a BAA: for lgtcgroup.com, set `NEXT_PUBLIC_LEAD_ENDPOINT` to a route on LGTC's side that relays to LGTC's own FormReactor (the field mapping is in Summit-Landing-Pages `Astro/src/lib/ctm-form.ts`: help_for, date_of_birth, insurance_provider, member_id, loved_ones_*). Loading CTM's t.js on the host page adds the visitor session (visitor_sid).
+`components/CallbackForm.tsx` and `lib/lead.ts`: name, phone, "yourself or a
+loved one", then insurance-card fields (required for "Myself", optional for
+"Loved one"). The browser posts the form as JSON to `settings.leadEndpoint`,
+which is the full address `https://go.summitestate.com/api/ctm-lead`. That is
+Summit's own endpoint: it relays the lead server-side to the "LGTC Microsite"
+FormReactor in Summit's CallTrackingMetrics account, so the FormReactor key
+never reaches the browser, and it accepts posts from lgtcgroup.com.
 
-CTM accounts (Sergei, Nov 23 2026): LGTC's CTM account is **561831**, under the same Summit Estate agency account (**6102**) as Summit's own account. LGTC's leads should go to a FormReactor in account 561831 with the same custom fields as Summit's "Google Ads Microsite" FormReactor.
+Nothing to set up on LGTC's side: no API route, no key, no environment
+variable. Mount the page as it is and the form delivers to Summit's CTM.
+
+The visitor sees the thank-you only after the endpoint confirms CTM accepted
+the lead. If it did not, the form asks them to call admissions instead.

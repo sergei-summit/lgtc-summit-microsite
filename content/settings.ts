@@ -35,15 +35,14 @@ export const settings = {
   showFullSiteLink: true,
 
   /**
-   * Where the callback form ("Getting started is easy") posts its lead as JSON.
-   * A server route relays it to CallTrackingMetrics (FormReactor); the key stays
-   * server-side. Default: go.summitestate.com's own route, which serves Summit's
-   * staging copy (same origin). LGTC is on CTM too, under a BAA (Sergei, Nov 23
-   * 2026): for lgtcgroup.com, set NEXT_PUBLIC_LEAD_ENDPOINT to LGTC's route for
-   * its own CTM account, 561831 (under the Summit Estate agency account 6102;
-   * README, "Callback form").
+   * Where the callback form ("Getting started is easy") posts its lead as JSON:
+   * Summit's own endpoint on go.summitestate.com, which relays it server-side to
+   * the "LGTC Microsite" FormReactor in Summit's CTM account (the key stays on
+   * the server). It is a full address on purpose, so the form works unchanged
+   * wherever the page is hosted, lgtcgroup.com included; LGTC needs no route of
+   * its own. That endpoint allows lgtcgroup.com to post to it (CORS).
    */
-  leadEndpoint: env('NEXT_PUBLIC_LEAD_ENDPOINT') ?? '/api/ctm-lead',
+  leadEndpoint: env('NEXT_PUBLIC_LEAD_ENDPOINT') ?? 'https://go.summitestate.com/api/ctm-lead',
 
   /**
    * TODO (open): the final URL path. Empty when the page is mounted as a route
@@ -61,7 +60,7 @@ export const settings = {
   /** Page title and meta description. */
   metaTitle: 'Outpatient mental health and substance use treatment in San Jose | Summit Estate Recovery Centers',
   metaDescription:
-    'PHP, IOP (in person or hybrid) and outpatient therapy for mental health and substance use in San Jose, in-network with all major plans. Medical detox and residential care in Palo Alto when a higher level of care is needed.',
+    'PHP, IOP (in person or hybrid) and outpatient therapy for mental health and substance use in San Jose, in-network with Most Major Insurances. Medical detox and residential care in Palo Alto when a higher level of care is needed.',
 } as const;
 
 export type Settings = typeof settings;
