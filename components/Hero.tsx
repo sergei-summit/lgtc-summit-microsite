@@ -100,7 +100,7 @@ export default function Hero() {
               </span>
               <GoogleIcon className="h-4 w-4 shrink-0" />
             </figcaption>
-            <blockquote className="m-0 mt-1.5 text-[0.8125rem] font-medium leading-snug text-[#1D1D1B]">{hero.review.quote}</blockquote>
+            <blockquote className="m-0 mt-1.5 text-[0.8125rem] font-semibold leading-snug text-[#1D1D1B]">{hero.review.quote}</blockquote>
           </figure>
         </div>
 
