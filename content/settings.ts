@@ -39,8 +39,9 @@ export const settings = {
    * /api/ctm-lead on the same site as the page. On lgtcgroup.com that is this
    * repo's app/api/ctm-lead/route.ts, run by LGTC's server with the FormReactor
    * key in its environment (README, "Callback form"). On Summit's staging copy
-   * it is go.summitestate.com's own route. Either way the lead lands in the
-   * "LGTC Microsite" FormReactor in Summit's CTM.
+   * it is go.summitestate.com's own route. On lgtcgroup.com the lead lands in
+   * the "LGTC Microsite" FormReactor in Summit's CTM; staging leads land in
+   * go.summitestate.com's own FormReactor.
    */
   leadEndpoint: env('NEXT_PUBLIC_LEAD_ENDPOINT') ?? '/api/ctm-lead',
 

@@ -48,4 +48,11 @@ The insurance wording now reads "in-network with Most Major Insurances" (was
 Removed the statements about the page collecting no data. Privacy, cookie and
 data policies are LGTC's, since the page is hosted on lgtcgroup.com inside
 LGTC's own layout. The callback form section now describes the server route
-and the steps above.
+and the steps above. The settings table no longer counts the page's
+outbound links.
+
+### Staging leads
+
+Code comments now say where staging leads go: Summit's staging copy on
+go.summitestate.com files them under go.summitestate.com's own FormReactor,
+not "LGTC Microsite". Leads from lgtcgroup.com are unchanged.
