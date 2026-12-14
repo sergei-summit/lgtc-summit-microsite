@@ -84,21 +84,22 @@ export default function Hero() {
             <FillPhoto photo={hero.photo} sizes="(min-width: 768px) 560px, calc(100vw - 2rem)" priority />
           </div>
           {/* A Google review in place of the "Confidential" call card (Mitch via Sergei, Dec 12 2026): over the photo from sm up, under it on phones. */}
-          {/* Review-widget layout (Sergei, Dec 13 2026): initial and name top left, Google G top right, stars, then the quote. */}
-          <figure className="mt-4 rounded-2xl bg-se-paper p-5 shadow-se-card sm:absolute sm:bottom-6 sm:right-6 sm:mt-0 sm:w-[21rem]">
-            <figcaption className="flex items-center gap-3">
-              <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#7B5EA7] text-lg font-semibold text-white">
+          {/* Review-widget layout (Sergei, Dec 13 2026), made compact (Dec 14 2026: it covered too much of the photo):
+              initial, name and stars on one row with the Google G at the right, then the quote. Text stays 16px. */}
+          <figure className="mt-4 rounded-xl bg-se-paper px-3.5 py-3 shadow-se-card sm:absolute sm:bottom-4 sm:right-4 sm:mt-0 sm:w-[14.5rem]">
+            <figcaption className="flex items-center gap-2">
+              <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#7B5EA7] text-base font-semibold text-white">
                 {hero.review.author.charAt(0)}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block font-semibold leading-tight text-se-ink">{hero.review.author}</span>
-                <span className="block text-sm leading-tight text-se-ink-muted">{hero.review.source}</span>
+                <span className="block text-base font-semibold leading-none text-se-ink">{hero.review.author}</span>
+                <span className="sr-only">, {hero.review.source}</span>
+                <span className="mt-1 block">
+                  <Stars rating={hero.review.rating} id="se-review-star" className="h-3.5 w-3.5" />
+                </span>
               </span>
-              <GoogleIcon className="h-6 w-6 shrink-0" />
+              <GoogleIcon className="h-5 w-5 shrink-0" />
             </figcaption>
-            <div className="mt-3">
-              <Stars rating={hero.review.rating} id="se-review-star" className="h-5 w-5" />
-            </div>
             <blockquote className="m-0 mt-2 text-base leading-snug text-se-ink">{hero.review.quote}</blockquote>
           </figure>
         </div>
