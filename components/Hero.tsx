@@ -85,22 +85,22 @@ export default function Hero() {
           </div>
           {/* A Google review in place of the "Confidential" call card (Mitch via Sergei, Dec 12 2026): over the photo from sm up, under it on phones. */}
           {/* Review-widget layout (Sergei, Dec 13 2026), made compact and moved to the photo top left (Dec 14 2026: it covered too much of the photo):
-              initial, name and stars on one row with the Google G at the right, then the quote. Text stays 16px. */}
-          <figure className="mt-4 rounded-xl bg-se-paper px-3.5 py-3 shadow-se-card sm:absolute sm:left-4 sm:top-4 sm:mt-0 sm:w-[14.5rem]">
+              initial, name and stars on one row with the Google G at the right, then the quote. Text 13px, an exception to the 16px page minimum (Sergei, Dec 14 2026). */}
+          <figure className="mt-4 rounded-xl bg-se-paper px-3 py-2.5 shadow-se-card sm:absolute sm:left-4 sm:top-4 sm:mt-0 sm:w-[12.25rem]">
             <figcaption className="flex items-center gap-2">
-              <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#7B5EA7] text-base font-semibold text-white">
+              <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#7B5EA7] text-[0.8125rem] font-semibold text-white">
                 {hero.review.author.charAt(0)}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-base font-semibold leading-none text-se-ink">{hero.review.author}</span>
+                <span className="block text-[0.8125rem] font-semibold leading-none text-se-ink">{hero.review.author}</span>
                 <span className="sr-only">, {hero.review.source}</span>
                 <span className="mt-1 block">
-                  <Stars rating={hero.review.rating} id="se-review-star" className="h-3.5 w-3.5" />
+                  <Stars rating={hero.review.rating} id="se-review-star" className="h-3 w-3" />
                 </span>
               </span>
-              <GoogleIcon className="h-5 w-5 shrink-0" />
+              <GoogleIcon className="h-4 w-4 shrink-0" />
             </figcaption>
-            <blockquote className="m-0 mt-2 text-base leading-snug text-se-ink">{hero.review.quote}</blockquote>
+            <blockquote className="m-0 mt-1.5 text-[0.8125rem] leading-snug text-se-ink">{hero.review.quote}</blockquote>
           </figure>
         </div>
 
