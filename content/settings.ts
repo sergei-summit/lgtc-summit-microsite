@@ -36,13 +36,13 @@ export const settings = {
 
   /**
    * Where the callback form ("Getting started is easy") posts its lead as JSON:
-   * Summit's own endpoint on go.summitestate.com, which relays it server-side to
-   * the "LGTC Microsite" FormReactor in Summit's CTM account (the key stays on
-   * the server). It is a full address on purpose, so the form works unchanged
-   * wherever the page is hosted, lgtcgroup.com included; LGTC needs no route of
-   * its own. That endpoint allows lgtcgroup.com to post to it (CORS).
+   * /api/ctm-lead on the same site as the page. On lgtcgroup.com that is this
+   * repo's app/api/ctm-lead/route.ts, run by LGTC's server with the FormReactor
+   * key in its environment (README, "Callback form"). On Summit's staging copy
+   * it is go.summitestate.com's own route. Either way the lead lands in the
+   * "LGTC Microsite" FormReactor in Summit's CTM.
    */
-  leadEndpoint: env('NEXT_PUBLIC_LEAD_ENDPOINT') ?? 'https://go.summitestate.com/api/ctm-lead',
+  leadEndpoint: env('NEXT_PUBLIC_LEAD_ENDPOINT') ?? '/api/ctm-lead',
 
   /**
    * TODO (open): the final URL path. Empty when the page is mounted as a route

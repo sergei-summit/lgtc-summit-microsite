@@ -34,6 +34,8 @@ for scripts, styles, fonts and images.
 | `app/page.tsx`, `app/layout.tsx` | Only for running this repo on its own. Not needed inside LGTC's app |
 | `tailwind.config.ts` | Brand colours, all under one `se` key so they cannot clash with LGTC's theme |
 | `scripts/a11y-check.mjs` | The CI accessibility check (see below) |
+| `CHANGELOG.md` | What changed and when, including steps LGTC needs to take |
+| `app/api/ctm-lead/route.ts`, `lib/ctm-form.ts` | The callback form's server step: sends each lead to CTM (needs a server and `CTM_FORMREACTOR_KEY`; see "Callback form") |
 | `ACCESSIBILITY.md` | The WCAG 2.1 / 2.2 Level AA review: what was tested, the result, and what was not |
 | `scripts/contrast.mjs` | Prints the contrast ratio of every colour pair the page uses |
 | `wrangler.jsonc`, `scripts/prepare-staging.mjs` | Summit's Cloudflare staging copy only. Ignore for LGTC |
@@ -172,14 +174,31 @@ hand-over, on a separate Cloudflare Worker, `lgtc-summit-microsite-staging`.
 
 `components/CallbackForm.tsx` and `lib/lead.ts`: name, phone, "yourself or a
 loved one", then insurance-card fields (required for "Myself", optional for
-"Loved one"). The browser posts the form as JSON to `settings.leadEndpoint`,
-which is the full address `https://go.summitestate.com/api/ctm-lead`. That is
-Summit's own endpoint: it relays the lead server-side to the "LGTC Microsite"
-FormReactor in Summit's CallTrackingMetrics account, so the FormReactor key
-never reaches the browser, and it accepts posts from lgtcgroup.com.
+"Loved one"). The browser posts the form as JSON to `/api/ctm-lead` on the
+same site (`settings.leadEndpoint`). That server route,
+`app/api/ctm-lead/route.ts` (field mapping in `lib/ctm-form.ts`), passes the
+lead to the "LGTC Microsite" FormReactor in Summit's CallTrackingMetrics
+account. The FormReactor key stays on the server and never reaches the browser.
 
-Nothing to set up on LGTC's side: no API route, no key, no environment
-variable. Mount the page as it is and the form delivers to Summit's CTM.
+**What LGTC needs to do:**
 
-The visitor sees the thank-you only after the endpoint confirms CTM accepted
-the lead. If it did not, the form asks them to call admissions instead.
+1. Copy `app/api/ctm-lead/` into LGTC's `app/api/` and `lib/` next to
+   `components/` (same `@/*` alias as the page). The route needs a server
+   (Node.js or edge runtime): it does not run from a static export, so the
+   page must be served by LGTC's Next.js server, not as static files only.
+2. Set the environment variable `CTM_FORMREACTOR_KEY` on that server to the
+   "LGTC Microsite" FormReactor key (Sergei provides it). Never put it in the
+   repo or in a `NEXT_PUBLIC_` variable.
+3. If the route lives somewhere other than `/api/ctm-lead`, set
+   `NEXT_PUBLIC_LEAD_ENDPOINT` to its path.
+
+To check it after launch, submit the form once with a test name: it should
+appear in Summit's CTM under the "LGTC Microsite" FormReactor.
+
+The visitor sees the thank-you only after the route confirms CTM accepted the
+lead. If it did not (route missing, key not set, CTM down), the form asks
+them to call admissions instead, so a lead is never lost without notice.
+
+Summit's staging copy (go.summitestate.com/lgtc-summit-microsite) is static;
+there `/api/ctm-lead` is go.summitestate.com's own route, which sends to the
+same FormReactor.

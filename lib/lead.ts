@@ -4,11 +4,10 @@
  *
  * The browser posts the lead as JSON to settings.leadEndpoint; that server
  * route is the only thing that talks to CallTrackingMetrics (FormReactor), so
- * the FormReactor key never reaches the browser. The endpoint is always
- * go.summitestate.com/api/ctm-lead (a full address), so the form works the same
- * on Summit's staging copy and on lgtcgroup.com. `source: 'lgtc'` tells that
- * route to file the lead under the "LGTC Microsite" FormReactor whatever the
- * page's URL is.
+ * the FormReactor key never reaches the browser. On lgtcgroup.com that route is
+ * this repo's app/api/ctm-lead/route.ts; on Summit's staging copy it is
+ * go.summitestate.com's own /api/ctm-lead. `source: 'lgtc'` tells Summit's
+ * route to file the lead under the "LGTC Microsite" FormReactor.
  */
 
 const ATTRIBUTION_KEY = 'summit_attribution';
