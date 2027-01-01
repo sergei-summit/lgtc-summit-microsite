@@ -49,7 +49,7 @@ export default function GettingStarted() {
             <p className="mt-8 leading-relaxed text-se-sand">{start.crisis}</p>
           </div>
           <div id={start.formId} className="scroll-mt-24">
-            <CallbackForm copy={start.form} endpoint={settings.leadEndpoint} phone={settings.phone} phoneHref={settings.phoneHref} />
+            <CallbackForm copy={start.form} ctmFormUrl={settings.ctmFormUrl} phone={settings.phone} phoneHref={settings.phoneHref} />
           </div>
         </div>
       </div>

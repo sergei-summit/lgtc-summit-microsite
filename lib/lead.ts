@@ -1,22 +1,17 @@
 /**
- * Callback form delivery, ported from go.summitestate.com/outpatient
- * (Summit-Landing-Pages Astro/src/lib/ctm.ts, Nov 2026).
+ * Callback form delivery: straight from the visitor's browser to
+ * CallTrackingMetrics (CTM).
  *
- * The browser posts the lead as JSON to settings.leadEndpoint; that server
- * route is the only thing that talks to CallTrackingMetrics (FormReactor), so
- * the FormReactor key never reaches the browser. On lgtcgroup.com that route is
- * this repo's app/api/ctm-lead/route.ts; on Summit's staging copy it is
- * go.summitestate.com's own /api/ctm-lead, which files staging leads under
- * go.summitestate.com's own FormReactor (it ignores `source: 'lgtc'`).
+ * What a visitor types here is health information. It may only go to CTM: no
+ * server route, relay, email or analytics event (Summit's CTM rules). This
+ * posts to the same address as CTM's own browser script (ctm-form-api.js), so
+ * it needs no key.
  */
 
 const ATTRIBUTION_KEY = 'summit_attribution';
 
-const ATTRIBUTION_PARAMS = [
-  'gclid', 'gbraid', 'wbraid', 'msclkid', 'fbclid',
-  'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
-  'campaign_id', 'adgroup_id', 'creative_id',
-] as const;
+/** Ad parameters that have a field of the same name on the CTM form. */
+const ATTRIBUTION_PARAMS = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign'] as const;
 
 export type HelpFor = 'Myself' | 'Loved one';
 
@@ -32,7 +27,23 @@ export type Lead = {
   lovedOnePolicyId?: string;
 };
 
-export type LeadResult = { delivered: boolean; ctmRefId?: number; reason?: string };
+export type LeadResult = { delivered: boolean; reason?: string };
+
+/** Lead fields and the CTM form's names for them. They must match the CTM form exactly. */
+const CTM_FIELDS = {
+  helpFor: 'help_for',
+  dob: 'date_of_birth',
+  provider: 'insurance_provider',
+  memberid: 'member_id',
+  lovedOneDob: 'loved_ones_date_of_birth',
+  lovedOneProvider: 'loved_ones_insurance_provider',
+  lovedOnePolicyId: 'loved_ones_policy_id',
+} as const;
+
+/** Digits of a US number without the country code, which CTM takes separately. */
+export function usPhoneDigits(phone: string): string {
+  return phone.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+}
 
 /** Snapshot ad params from the landing URL on first view (first write wins). */
 export function captureLandingAttribution(): void {
@@ -46,8 +57,6 @@ export function captureLandingAttribution(): void {
       if (value) found[key] = value;
     }
     if (Object.keys(found).length === 0) return;
-    found.landing_page = window.location.href;
-    if (document.referrer) found.referrer = document.referrer;
     window.sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(found));
   } catch {
     // Private browsing can throw on sessionStorage. Attribution is optional.
@@ -81,17 +90,34 @@ function getVisitorSid(): string {
   }
 }
 
-/** Resolves with the outcome rather than throwing; the form shows the visitor a call-us message when delivered is false. */
-export async function submitLead(endpoint: string, lead: Lead): Promise<LeadResult> {
+/**
+ * Resolves with the outcome rather than throwing. CTM can answer 200 and still
+ * refuse, so only its "success" counts; otherwise the form asks the visitor to call.
+ */
+export async function submitLead(ctmFormUrl: string, lead: Lead): Promise<LeadResult> {
+  const form = new URLSearchParams({
+    _method: 'put',
+    visitor_sid: getVisitorSid(),
+    'form_reactor[caller_name]': lead.name.trim(),
+    'form_reactor[country_code]': '1',
+    'form_reactor[phone_number]': usPhoneDigits(lead.phone),
+  });
+  for (const [key, field] of Object.entries(CTM_FIELDS)) {
+    const value = lead[key as keyof typeof CTM_FIELDS]?.trim();
+    if (value) form.set(`field[${field}]`, value);
+  }
+  for (const [key, value] of Object.entries(getAttribution())) form.set(`field[${key}]`, value);
+
   try {
-    const res = await fetch(endpoint, {
+    const res = await fetch(ctmFormUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...lead, source: 'lgtc', visitor_sid: getVisitorSid(), attribution: getAttribution() }),
-      keepalive: true,
+      body: form,
+      credentials: 'omit',
+      signal: AbortSignal.timeout(20000),
     });
     if (!res.ok) return { delivered: false, reason: `http_${res.status}` };
-    return (await res.json()) as LeadResult;
+    const { status } = (await res.json()) as { status?: string };
+    return status === 'success' ? { delivered: true } : { delivered: false, reason: `ctm_${status}` };
   } catch {
     return { delivered: false, reason: 'network' };
   }

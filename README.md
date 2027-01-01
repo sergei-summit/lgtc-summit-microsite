@@ -35,7 +35,7 @@ for scripts, styles, fonts and images.
 | `tailwind.config.ts` | Brand colours, all under one `se` key so they cannot clash with LGTC's theme |
 | `scripts/a11y-check.mjs` | The CI accessibility check (see below) |
 | `CHANGELOG.md` | What changed and when, including steps LGTC needs to take |
-| `app/api/ctm-lead/route.ts`, `lib/ctm-form.ts` | The callback form's server step: sends each lead to CTM (needs a server and `CTM_FORMREACTOR_KEY`; see "Callback form") |
+| `lib/lead.ts` | Sends the callback form straight from the browser to CTM (see "Callback form") |
 | `ACCESSIBILITY.md` | The WCAG 2.1 / 2.2 Level AA review: what was tested, the result, and what was not |
 | `scripts/contrast.mjs` | Prints the contrast ratio of every colour pair the page uses |
 | `wrangler.jsonc`, `scripts/prepare-staging.mjs` | Summit's Cloudflare staging copy only. Ignore for LGTC |
@@ -110,6 +110,7 @@ LGTC decides indexing for its own URL. Set `settings.robots` (or
 | `groupName` | `LGTC Psychiatric Group` | **TODO:** confirm. Used in the footer note's partnership line |
 | `fullSiteUrl` | `https://summitestate.com/` | **TODO:** confirm whether the page links out at all |
 | `showFullSiteLink` | `true` | **TODO:** set to `false` to drop the "Explore the full Summit Estate site" link |
+| `ctmFormUrl` | The "LGTC Microsite" form in Summit's CTM | Set. Must stay a CTM address (see "Callback form") |
 | `basePath` | `''` (from `NEXT_PUBLIC_BASE_PATH`) | **TODO:** final URL or base path. See "Base path" above |
 | `robots` | `index, follow` (from `NEXT_PUBLIC_ROBOTS`) | LGTC's call |
 | `metaTitle` | The page title | Set |
@@ -174,31 +175,31 @@ hand-over, on a separate Cloudflare Worker, `lgtc-summit-microsite-staging`.
 
 `components/CallbackForm.tsx` and `lib/lead.ts`: name, phone, "yourself or a
 loved one", then insurance-card fields (required for "Myself", optional for
-"Loved one"). The browser posts the form as JSON to `/api/ctm-lead` on the
-same site (`settings.leadEndpoint`). That server route,
-`app/api/ctm-lead/route.ts` (field mapping in `lib/ctm-form.ts`), passes the
-lead to the "LGTC Microsite" FormReactor in Summit's CallTrackingMetrics
-account. The FormReactor key stays on the server and never reaches the browser.
+"Loved one"). The visitor's browser sends the form straight to the
+"LGTC Microsite" form in Summit's CallTrackingMetrics (CTM) account
+(`settings.ctmFormUrl`). It needs no server route and no key, so it also works
+from a static export.
 
-**What LGTC needs to do:**
+**Rules for this form.** What people type here is health information.
 
-1. Copy `app/api/ctm-lead/` into LGTC's `app/api/` and `lib/` next to
-   `components/` (same `@/*` alias as the page). The route needs a server
-   (Node.js or edge runtime): it does not run from a static export, so the
-   page must be served by LGTC's Next.js server, not as static files only.
-2. Set the environment variable `CTM_FORMREACTOR_KEY` on that server to the
-   "LGTC Microsite" FormReactor key (Sergei provides it). Never put it in the
-   repo or in a `NEXT_PUBLIC_` variable.
-3. If the route lives somewhere other than `/api/ctm-lead`, set
-   `NEXT_PUBLIC_LEAD_ENDPOINT` to its path.
+- It may only go to CTM. Do not send it to a route on lgtcgroup.com, through a
+  relay, by email, or into an analytics or ad event.
+- Keep Google, Facebook, CallRail and session-recording scripts off this page,
+  because any script on the page can read the form. On January 1, 2027
+  `/summit-estate` was on LGTC's list of pages where those tags stay off. Keep
+  it there, and add the new path if the page moves.
+- If the site gets a Content-Security-Policy, allow `https://42117.tctm.co` in
+  `connect-src`.
 
-To check it after launch, submit the form once with a test name: it should
-appear in Summit's CTM under the "LGTC Microsite" FormReactor.
+To check it after launch, submit the form once with a made-up name: it should
+appear in Summit's CTM under the "LGTC Microsite" form.
 
-The visitor sees the thank-you only after the route confirms CTM accepted the
-lead. If it did not (route missing, key not set, CTM down), the form asks
-them to call admissions instead, so a lead is never lost without notice.
+The visitor sees the thank-you only after CTM confirms the lead. If it does
+not (CTM down, request blocked), the form asks them to call admissions instead,
+so a lead is never lost without notice. The button stays off until the page's
+script has loaded, so a plain browser submit can never put the details in a web
+address.
 
-Summit's staging copy (go.summitestate.com/lgtc-summit-microsite) is static;
-there `/api/ctm-lead` is go.summitestate.com's own route, which sends to the
-same FormReactor.
+Summit's staging copy (go.summitestate.com/lgtc-summit-microsite) sends to
+go.summitestate.com's own CTM form instead (`NEXT_PUBLIC_CTM_FORM_ID` in
+`npm run build:staging`).

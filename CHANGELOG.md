@@ -3,6 +3,36 @@
 Changes to the Summit Estate page for lgtcgroup.com, newest first. Details on
 how to mount the page are in README.md.
 
+## January 1, 2027
+
+### Callback form: sends straight to CTM, no server step (action needed by LGTC)
+
+The live form on lgtcgroup.com/summit-estate has no sending address, so it
+tells visitors that online requests are not available. This version fixes that
+and replaces the December 14 server step below.
+
+- The visitor's browser now sends the form straight to the "LGTC Microsite"
+  form in Summit's CallTrackingMetrics (CTM). No key and no environment
+  variable are needed.
+- Removed: `app/api/ctm-lead/route.ts`, `lib/ctm-form.ts` and
+  `settings.leadEndpoint`. Form details are health information and must not
+  pass through LGTC's or Summit's servers.
+- The phone field now asks for a 10-digit number before sending.
+- Only the ad parameters that have a field on the CTM form are sent (`gclid`,
+  `gbraid`, `wbraid`, `utm_source`, `utm_medium`, `utm_campaign`).
+
+**What LGTC needs to do:**
+
+1. Copy the new `lib/lead.ts` and `components/CallbackForm.tsx`, and take
+   `ctmFormUrl` from `content/settings.ts`. `components/GettingStarted.tsx`
+   passes it to the form.
+2. Delete the `/api/ctm-lead` route, and remove `CTM_FORMREACTOR_KEY` and any
+   lead endpoint variable if they were set.
+3. Keep `/summit-estate` on the list of pages where Google, Facebook and
+   CallRail tags stay off.
+4. After launch, submit the form once with a made-up name and ask Summit to
+   confirm it arrived in CTM.
+
 ## December 14, 2026
 
 ### Callback form: now has its own server step (action needed by LGTC)
