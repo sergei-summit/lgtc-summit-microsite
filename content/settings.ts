@@ -10,6 +10,9 @@ const env = (key: string): string | undefined => {
   return value && value.trim() !== '' ? value.trim() : undefined;
 };
 
+/** The "LGTC Microsite" FormReactor in Summit's CTM account 42117. */
+const LGTC_MICROSITE_FORM_ID = 'FRT472ABB2C5B9B141ABE4936DE7D70794DB115E103777CFA7D727B54B875812931';
+
 export const settings = {
   /**
    * Intake phone number for LGTC clients. `phoneHref` must be the same number
@@ -35,15 +38,14 @@ export const settings = {
   showFullSiteLink: true,
 
   /**
-   * Where the callback form ("Getting started is easy") posts its lead as JSON:
-   * /api/ctm-lead on the same site as the page. On lgtcgroup.com that is this
-   * repo's app/api/ctm-lead/route.ts, run by LGTC's server with the FormReactor
-   * key in its environment (README, "Callback form"). On Summit's staging copy
-   * it is go.summitestate.com's own route. On lgtcgroup.com the lead lands in
-   * the "LGTC Microsite" FormReactor in Summit's CTM; staging leads land in
-   * go.summitestate.com's own FormReactor.
+   * Where the callback form ("Getting started is easy") sends a lead: straight
+   * from the visitor's browser to CallTrackingMetrics (CTM). The form id is
+   * public, not a secret. Form details must never go to LGTC's or Summit's own
+   * servers, so do not point this at a route on the site (README, "Callback
+   * form"). The default is the "LGTC Microsite" FormReactor in Summit's CTM;
+   * Summit's staging build sets go.summitestate.com's own FormReactor instead.
    */
-  leadEndpoint: env('NEXT_PUBLIC_LEAD_ENDPOINT') ?? '/api/ctm-lead',
+  ctmFormUrl: `https://42117.tctm.co/form_reactors/${env('NEXT_PUBLIC_CTM_FORM_ID') ?? LGTC_MICROSITE_FORM_ID}/start`,
 
   /**
    * TODO (open): the final URL path. Empty when the page is mounted as a route

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:staging": "export NEXT_PUBLIC_BASE_PATH=/lgtc-summit-microsite NEXT_PUBLIC_ROBOTS='noindex, nofollow'; next build && node scripts/prepare-staging.mjs",
+    "build:staging": "export NEXT_PUBLIC_BASE_PATH=/lgtc-summit-microsite NEXT_PUBLIC_ROBOTS='noindex, nofollow' NEXT_PUBLIC_CTM_FORM_ID=FRT472ABB2C5B9B141ABE4936DE7D70794DFE9D9120C79288736795AAB2A304F9EC; next build && node scripts/prepare-staging.mjs",
     "typecheck": "tsc --noEmit",
     "test:a11y": "node scripts/a11y-check.mjs",
     "preview:staging": "npm run build:staging && wrangler dev",

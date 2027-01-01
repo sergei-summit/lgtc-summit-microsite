@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { captureLandingAttribution, submitLead, type HelpFor, type Lead } from '@/lib/lead';
+import { captureLandingAttribution, submitLead, usPhoneDigits, type HelpFor, type Lead } from '@/lib/lead';
 import { ArrowIcon, CheckIcon } from './Actions';
 
 /**
@@ -10,9 +10,10 @@ import { ArrowIcon, CheckIcon } from './Actions';
  * insurance-card fields as required; "Loved one" reveals the same three as
  * optional, sent as separately labelled loved_ones_* fields. Fields are kept out
  * of the DOM until revealed, so nothing hidden is tabbable or submitted.
- * The visitor sees the thank-you only once our CTM endpoint confirms the lead
- * landed in CallTrackingMetrics. If it did not, they are asked to call instead,
- * so a lead is never lost without anyone knowing.
+ * The lead goes straight from the browser to CallTrackingMetrics (lib/lead.ts),
+ * never to this site's server. The visitor sees the thank-you only once CTM
+ * confirms it. If it does not, they are asked to call instead, so a lead is
+ * never lost without anyone knowing.
  */
 export type CallbackFormCopy = {
   name: string;
@@ -60,22 +61,25 @@ function Label({ htmlFor, children, optional = false }: { htmlFor: string; child
 
 export default function CallbackForm({
   copy,
-  endpoint,
+  ctmFormUrl,
   phone,
   phoneHref,
 }: {
   copy: CallbackFormCopy;
-  endpoint: string;
+  ctmFormUrl: string;
   phone: string;
   phoneHref: string;
 }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
   const [helpFor, setHelpFor] = useState<HelpFor | null>(null);
+  // Off until the script runs: a plain browser submit would put the details in this site's address.
+  const [ready, setReady] = useState(false);
   const needsInsurance = helpFor === 'Myself';
   const forLovedOne = helpFor === 'Loved one';
 
   useEffect(() => {
     captureLandingAttribution();
+    setReady(true);
   }, []);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -99,7 +103,7 @@ export default function CallbackForm({
           )
         : {}),
     };
-    const result = await submitLead(endpoint, lead);
+    const result = await submitLead(ctmFormUrl, lead);
     if (!result.delivered) console.error('[lead] not delivered to CTM:', result.reason);
     setStatus(result.delivered ? 'sent' : 'failed');
   };
@@ -172,6 +176,12 @@ export default function CallbackForm({
             required
             className={fieldClass}
             placeholder="(555) 555-5555"
+            onInput={(e) => {
+              const input = e.currentTarget;
+              input.setCustomValidity(
+                !input.value || usPhoneDigits(input.value).length === 10 ? '' : 'Enter a 10-digit phone number.',
+              );
+            }}
           />
         </div>
       </div>
@@ -276,7 +286,7 @@ export default function CallbackForm({
 
       <button
         type="submit"
-        disabled={status === 'sending'}
+        disabled={!ready || status === 'sending'}
         className="mt-6 disabled:cursor-wait disabled:opacity-80 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-se-accent-600 px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-se-green-900"
       >
         {status === 'sending' ? copy.sending : needsInsurance ? copy.submitVerify : copy.submitCallback}
