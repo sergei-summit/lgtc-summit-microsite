@@ -442,7 +442,7 @@ export const page = {
       provider: 'Insurance provider',
       memberId: 'Policy / member ID',
       lovedOneDob: 'Their date of birth',
-      lovedOneProvider: 'Their insurance provider',
+      lovedOneProvider: 'Insurance provider',
       lovedOnePolicyId: 'Their policy ID',
       submitVerify: 'Verify my insurance',
       submitCallback: 'Request a callback',
