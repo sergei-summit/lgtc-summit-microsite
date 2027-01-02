@@ -18,6 +18,8 @@ and replaces the December 14 server step below.
   `settings.leadEndpoint`. Form details are health information and must not
   pass through LGTC's or Summit's servers.
 - The phone field now asks for a 10-digit number before sending.
+- Under "Loved one", "Their insurance provider" now reads "Insurance provider"
+  (`lovedOneProvider` in `content/page.ts`).
 - Only the ad parameters that have a field on the CTM form are sent (`gclid`,
   `gbraid`, `wbraid`, `utm_source`, `utm_medium`, `utm_campaign`).
 
